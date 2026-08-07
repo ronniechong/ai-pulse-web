@@ -1,5 +1,5 @@
 // Runtime data-fetching layer: manifest poll + visibilitychange re-check,
-// silent hot-swap of state (see work-docs/ai-pulse.md architecture summary).
+// silent hot-swap of state.
 // Data is fetched straight from the public ai-pulse-data repo on GitHub —
 // no backend, no rebuild on data change.
 

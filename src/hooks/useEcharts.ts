@@ -1,5 +1,5 @@
 // Thin wrapper hook around ECharts — deliberately not echarts-for-react
-// (locked stack decision, see work-docs: removes a dependency, and this is
+// (locked stack decision: removes a dependency, and this is
 // the entire integration surface we need). Owns instance lifecycle
 // (init/dispose/resize) and option updates; callers just pass an option.
 import { useEffect, useRef } from 'react'
