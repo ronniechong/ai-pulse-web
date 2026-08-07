@@ -45,7 +45,7 @@ from a hand-maintained mapping table (`providers.py` in `ai-pulse-data`);
 unmapped prefixes fail open (raw prefix shown, logged for manual curation),
 so a brand-new provider may briefly appear under its raw slug.
 
-**Momentum (added 2026-07-18):** a Δ1d/Δ7d/Δ30d toggle switches which of
+**Momentum:** a Δ1d/Δ7d/Δ30d toggle switches which of
 `provider_share[].delta_1d/7d/30d` (already computed, previously unused)
 appears in the tooltip, color-coded (green positive, red negative). Not a
 tile-level encoding — tiles are already tight on room for name + share%,
@@ -71,7 +71,7 @@ commentary exists for backfilled days.
 visibility below rank 50, so an older model re-entering the top 50 looks
 identical to a genuinely new one.
 
-## Most volatile rankings (added 2026-07-18)
+## Most volatile rankings
 
 **Definition:** Population standard deviation of a model's daily rank
 across its full available history — how much it bounces around the
@@ -91,7 +91,7 @@ list on a couple of noisy data points — this intentionally favors
 established models with a real track record of movement over noisy new
 ones. The `"other"` aggregate row is excluded (not a real model).
 
-## Usage by day of week (added 2026-07-18)
+## Usage by day of week
 
 **Definition:** Average total daily token volume (summed across every
 tracked model, including `"other"`) by day of week — is usage actually
@@ -102,15 +102,14 @@ fields `date`, `total_tokens`, `source`). A new small rollup, not the same
 file `rankings-history.json`/`RacingBar` use — that file only stores each
 model's normalized `token_share` (relative within each day), which
 mathematically cancels out any real change in the day's absolute volume
-(live-checked first: weekday/weekend on token_share alone was flat,
-~17-18% every day, no real signal — confirming the normalized field
-genuinely can't answer this question). `rankings-totals-history.json`
-instead sums the same raw `total_tokens` the pipeline already fetches
-per-model each day (before it gets divided down into `token_share`) —
-no new API calls, just kept instead of discarded. Backfilled to
-2025-01-01 the same way `rankings-history.json` was (M2.5), then extended
-daily from the same window fetch `run_rankings_history_rollup` already
-makes.
+(weekday/weekend on token_share alone was flat, ~17-18% every day, no
+real signal — confirming the normalized field genuinely can't answer
+this question). `rankings-totals-history.json` instead sums the same raw
+`total_tokens` the pipeline already fetches per-model each day (before it
+gets divided down into `token_share`) — no new API calls, just kept
+instead of discarded. Backfilled to 2025-01-01 the same way
+`rankings-history.json` was, then extended daily from the same window
+fetch `run_rankings_history_rollup` already makes.
 
 **Grain:** One row per day (not per model) — stays tiny (~560 rows, tens
 of KB) even over 18 months of history.
@@ -120,11 +119,11 @@ against the platform's own growth over the tracked window (total daily
 volume grew roughly 180x from 2025-01-01 to today). Each weekday gets
 ~80 samples spread evenly across that whole window, which limits how much
 growth alone can bias the result, but this is a documented simplification,
-not a seasonally-adjusted figure. Live-checked against real data
-(2026-07-18): weekdays run +2% to +8% above the overall average, weekends
-run -13% to -16% below — directionally consistent with this dashboard's
-existing "OpenRouter selection bias toward API developers, not end
-consumers" caveat.
+not a seasonally-adjusted figure. Checked against real data: weekdays
+run +2% to +8% above the overall average, weekends run -13% to -16%
+below — directionally consistent with this dashboard's existing
+"OpenRouter selection bias toward API developers, not end consumers"
+caveat.
 
 ## Where & who — adoption / SDK-downloads toggle
 
@@ -160,9 +159,9 @@ a line per region for one selected package at a time.
 `sdk-geo-history.json` (a cumulative rollup, not served to the client
 directly — 56MB+ and growing) via the same country→region crosswalk
 (`regions.py`) used by `geo-regions.json`. `sdk-geo-history.json` was
-backfilled once (2025-01-01 onward) in M2.5 and extended daily starting
-2026-07-18 — days before that date reflect the one-time backfill, not a
-gap in daily collection.
+backfilled once (2025-01-01 onward) and extended daily thereafter — days
+before the backfill cutover reflect the one-time backfill, not a gap in
+daily collection.
 
 **Grain:** 8 regions × 5 packages × 1 row/day. Daily.
 
@@ -204,12 +203,12 @@ OpenRouter, taggable by category (`coding`, `creative`, `productivity`,
 day) — untagged apps only ever appear under "All," which is expected
 behavior, not missing data. App-level and model-level rankings can't be
 cross-tabbed — OpenRouter's public API has no "which model does this app
-route to" endpoint, confirmed live during M1. `rank` in the raw data is
+route to" endpoint. `rank` in the raw data is
 always OpenRouter's own tokens-based rank, shown in the tooltip as "Tokens
 rank" regardless of which metric the Tokens/Requests toggle is currently
 sorting by.
 
-**Tokens-vs-requests divergence (added 2026-07-18):** a Tokens/Requests
+**Tokens-vs-requests divergence:** a Tokens/Requests
 toggle re-sorts the list client-side by the selected metric (not
 `apps.json`'s own tokens-based `rank`) — switching can meaningfully
 reorder the leaderboard, since a high-request/low-token app is many small
@@ -235,7 +234,7 @@ snapshots), so this panel's history starts from the pipeline's real day one.
 heavily-downloaded model may be rarely run, and a model served entirely via
 API (never downloaded) won't appear here at all.
 
-**Task/library filter (added 2026-07-18):** a filter row (All + up to 4
+**Task/library filter:** a filter row (All + up to 4
 task types) built dynamically from whichever `pipeline_tag` values
 actually appear in today's top 50, most-frequent first — not a hardcoded
 list, since HF's task taxonomy is open-ended (dozens of possible values)
