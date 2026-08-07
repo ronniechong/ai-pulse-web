@@ -187,6 +187,22 @@ export interface CommentaryData {
   summary: string
   highlights: string[]
   tone: 'quiet' | 'notable' | 'big_day'
+  // Absent on days written before this field existed.
+  source?: 'llm' | 'template'
+}
+
+export interface CommentaryArchiveEntry {
+  date: string
+  headline: string
+  summary: string
+  highlights: string[]
+  tone: 'quiet' | 'notable' | 'big_day'
+  source: 'llm' | 'template' | null
+}
+
+export interface CommentaryArchiveData {
+  generated_at: string
+  entries: CommentaryArchiveEntry[]
 }
 
 export interface RankingsHistoryRow {

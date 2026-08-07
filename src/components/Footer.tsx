@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 export function Footer() {
   return (
     <footer className="mx-auto max-w-[1200px] px-6 pb-10 pt-5">
@@ -15,9 +17,13 @@ export function Footer() {
           >
             About &amp; methodology
           </a>
-          <span className="font-sans text-[11px] text-[var(--pulse-faint)] opacity-60">
-            Commentary archive — coming soon
-          </span>
+          <Link
+            to="/archive"
+            className="font-sans text-[11px] text-[var(--pulse-accent)] underline"
+            data-goatcounter-click="footer-commentary-archive"
+          >
+            Commentary archive
+          </Link>
           <a
             href="https://github.com/ronniechong/ai-pulse-data"
             className="font-sans text-[11px] text-[var(--pulse-accent)] underline"
