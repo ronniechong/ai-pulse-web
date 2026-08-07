@@ -68,6 +68,15 @@ export function TodaysPulse() {
               href="#about-methodology"
               className="text-[var(--pulse-accent)] underline"
               data-goatcounter-click="todays-pulse-about-methodology"
+              onClick={(e) => {
+                // Plain hash hrefs no longer scroll to same-page anchors —
+                // HashRouter (added for the commentary archive route) now
+                // owns the URL hash for routing, so "#about-methodology"
+                // reads as a route-navigation attempt instead of an anchor
+                // jump. Scroll manually instead.
+                e.preventDefault()
+                document.getElementById('about-methodology')?.scrollIntoView({ behavior: 'smooth' })
+              }}
             >
               about
             </a>
