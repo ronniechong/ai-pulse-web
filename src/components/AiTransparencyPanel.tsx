@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useDashboardData } from '@/lib/DashboardDataContext'
 import { useFormatters } from '@/lib/useFormatters'
 import { PanelSkeleton } from '@/components/PanelSkeleton'
@@ -76,6 +77,15 @@ export function AiTransparencyPanel() {
         &quot;Success rate&quot; is per call attempt, not per day — a retried attempt after a
         rejected LLM response counts separately from the day&apos;s final outcome. {reliability.fallback_count}{' '}
         of {reliability.attempts_checked} attempts fell back to the deterministic template.
+      </p>
+
+      <p className="mt-3 font-sans text-[11.5px] leading-[1.5] text-[var(--pulse-muted)]">
+        See every past day&apos;s headline, tone, and whether it was LLM-written or template
+        fallback in the{' '}
+        <Link to="/archive" className="text-[var(--pulse-accent)] underline">
+          commentary archive
+        </Link>
+        .
       </p>
     </div>
   )
