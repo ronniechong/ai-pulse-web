@@ -57,12 +57,8 @@ export function Header() {
       </div>
       {isDegraded && (
         <div className="mx-auto max-w-[1200px] border-l-2 border-[var(--pulse-amber)] bg-[var(--pulse-amber-soft)] px-6 py-2 font-sans text-xs text-[var(--pulse-text)]">
-          Degraded: {degraded.length === 1 ? '1 source' : `${degraded.length} sources`} unavailable (
-          {degraded
-            .map((s) => s.error)
-            .filter(Boolean)
-            .join('; ') || 'showing last-good data'}
-          ). Other panels are unaffected.
+          Degraded: {degraded.length === 1 ? '1 source' : `${degraded.length} sources`} unavailable, showing
+          last-good data. Other panels are unaffected.
         </div>
       )}
     </header>
