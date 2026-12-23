@@ -47,6 +47,20 @@ describe('lookupModel', () => {
     expect(lookupModel(index, 'p/m-20260101')).toBe(paid)
   })
 
+  it('uses the standard listing over :batch and :tee, whatever the order', () => {
+    const batch = model({ id: 'p/m:batch', price_prompt_per_m: 0.5 })
+    const tee = model({ id: 'p/m:tee', price_prompt_per_m: 9 })
+    for (const order of [[paid, batch, tee], [tee, batch, paid], [batch, free, paid, tee]]) {
+      expect(lookupModel(buildCatalogIndex(order), 'p/m-20260101')).toBe(paid)
+    }
+  })
+
+  it('falls back to a paid variant, then :free, when there is no standard listing', () => {
+    const batch = model({ id: 'p/m:batch' })
+    expect(lookupModel(buildCatalogIndex([free, batch]), 'p/m-20260101')).toBe(batch)
+    expect(lookupModel(buildCatalogIndex([free]), 'p/m-20260101')).toBe(free)
+  })
+
   it('strips a :free suffix as a fallback', () => {
     expect(lookupModel(index, 'p/m-20260101:free')).toBe(paid)
   })

@@ -137,7 +137,9 @@ open-weight flag.
 
 **Grain:** Today's top 50. Daily.
 
-**Caveats:** Free (`:free`, $0) and variable-price router models can't sit
+**Caveats:** Prices are the model's standard OpenRouter listing; `:batch` and
+`:tee` listings of the same model cost different amounts and aren't used.
+Free (`:free`, $0) and variable-price router models can't sit
 on a log axis and are counted in the note instead. Models without an
 intelligence score are left out of the quality view and counted the same
 way. Retired models still ranking on trailing traffic may have no catalog

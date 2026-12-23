@@ -11,8 +11,15 @@ export type CatalogIndex = Map<string, CatalogModel>
 export function buildCatalogIndex(models: CatalogModel[]): CatalogIndex {
   const index: CatalogIndex = new Map()
   // canonical_slug first, then id, so an id never shadows a real slug match.
-  for (const m of models) if (m.canonical_slug && !m.free) index.set(m.canonical_slug, m)
-  for (const m of models) if (m.canonical_slug && !index.has(m.canonical_slug)) index.set(m.canonical_slug, m)
+  // Several listings share one canonical_slug, each with its own price: the
+  // standard one (no id suffix), :batch, :tee and :free. Prefer the standard
+  // listing, then any paid variant, then :free.
+  const passes = [(m: CatalogModel) => !m.id.includes(':'), (m: CatalogModel) => !m.free, () => true]
+  for (const wanted of passes) {
+    for (const m of models) {
+      if (m.canonical_slug && wanted(m) && !index.has(m.canonical_slug)) index.set(m.canonical_slug, m)
+    }
+  }
   for (const m of models) if (!index.has(m.id)) index.set(m.id, m)
   return index
 }
