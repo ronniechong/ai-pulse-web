@@ -23,6 +23,10 @@ const RacingBar = lazy(() => import('@/components/RacingBar').then((m) => ({ def
 const SdkGeoTrendPanel = lazy(() =>
   import('@/components/SdkGeoTrendPanel').then((m) => ({ default: m.SdkGeoTrendPanel })),
 )
+const ModelMarketScatter = lazy(() =>
+  import('@/components/ModelMarketScatter').then((m) => ({ default: m.ModelMarketScatter })),
+)
+const OpenShareTrend = lazy(() => import('@/components/OpenShareTrend').then((m) => ({ default: m.OpenShareTrend })))
 
 function App() {
   return (
@@ -65,6 +69,22 @@ function App() {
               </SectionErrorBoundary>
               <SectionErrorBoundary label="Weekday seasonality">
                 <WeekdaySeasonality />
+              </SectionErrorBoundary>
+            </div>
+          </section>
+
+          <section id="market" className="mx-auto max-w-[1200px] border-b border-[var(--pulse-border)] px-6 py-8">
+            <SectionLabel>MODELS &amp; MARKET</SectionLabel>
+            <div className="flex flex-wrap gap-5">
+              <SectionErrorBoundary label="Price and quality vs usage">
+                <Suspense fallback={<PanelSkeleton height={260} />}>
+                  <ModelMarketScatter />
+                </Suspense>
+              </SectionErrorBoundary>
+              <SectionErrorBoundary label="Open vs closed share">
+                <Suspense fallback={<PanelSkeleton height={260} />}>
+                  <OpenShareTrend />
+                </Suspense>
               </SectionErrorBoundary>
             </div>
           </section>

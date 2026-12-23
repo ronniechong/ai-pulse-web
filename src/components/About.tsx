@@ -4,6 +4,8 @@ import { AiTransparencyPanel } from '@/components/AiTransparencyPanel'
 const CAVEATS = [
   'Token counts come from each provider’s own tokenizer — not directly comparable across rows.',
   'OpenRouter is one (large) routing platform, not the whole AI market — rankings carry a selection bias toward API developers, not end consumers.',
+  'Open vs closed share classifies each ranked model by the OpenRouter catalog\'s open-weight flag; retired models that have left the catalog are inferred from their model family or provider only when every current model there agrees, and are otherwise shown as unclassified.',
+  'Price vs usage plots a blended price (3:1 input:output tokens) on a log axis, so free and variable-price models are counted in the note rather than plotted.',
   'Hugging Face downloads measure open-weights pulls, not inference usage.',
   'PyPI SDK-download counts (ClickPy) measure package installs — CI/CD inflation is possible — not actual API usage.',
   'Geographic adoption and SDK-download panels use different upstream country-code standards (ISO alpha-3 vs alpha-2) and are aggregated into the same 8 regions via a hand-authored crosswalk — there is no Oceania/Pacific bucket in that grouping.',
@@ -58,7 +60,11 @@ export function About() {
           <ul className="space-y-1.5 font-sans text-[13px] leading-[1.5] text-[var(--pulse-muted)]">
             <li>
               <span className="text-[var(--pulse-text)]">OpenRouter</span> — model rankings, app
-              rankings, historical rankings window (contractual attribution).
+              rankings, historical rankings window, model catalog and pricing (contractual attribution).
+            </li>
+            <li>
+              <span className="text-[var(--pulse-text)]">Artificial Analysis</span> — model
+              intelligence index, via the OpenRouter catalog.
             </li>
             <li>
               <span className="text-[var(--pulse-text)]">Hugging Face</span> — trending open-weight

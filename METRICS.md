@@ -125,6 +125,42 @@ below — directionally consistent with this dashboard's existing
 "OpenRouter selection bias toward API developers, not end consumers"
 caveat.
 
+## Price and quality vs usage (scatter)
+
+**Definition:** One point per top-50 model today. Y = token share
+(log scale). X = blended price per 1M tokens, `(3 × input + output) / 4`
+(log scale), or the Artificial Analysis intelligence index. Colour =
+open-weight flag.
+
+**Source:** `rankings.json` joined to `models.json` on `canonical_slug`
+(`:free` suffix stripped as fallback; see `lib/modelJoin.ts`).
+
+**Grain:** Today's top 50. Daily.
+
+**Caveats:** Free (`:free`, $0) and variable-price router models can't sit
+on a log axis and are counted in the note instead. Models without an
+intelligence score are left out of the quality view and counted the same
+way. Retired models still ranking on trailing traffic may have no catalog
+entry and are counted as "not in today's catalog". Intelligence index ©
+Artificial Analysis, shown with credit.
+
+## Open vs closed share over time
+
+**Definition:** Daily share of tokens by open-weight class: open, closed,
+unclassified, and the "other" bucket outside the top 50.
+
+**Source:** `rankings-history.json` classified with `models.json`'s
+`is_open_weight`. Delisted releases are classified by their model family
+(`google/gemini`) or, failing that, provider, only when every current
+catalog model there agrees; mixed families stay unclassified.
+
+**Grain:** Daily from 2025-01-01.
+
+**Caveats:** Classification uses today's catalog for every date. The
+inferred share over the whole period is shown in the panel note. The header
+figure is open share of ranked (top-50, non-"other") tokens on the latest
+day.
+
 ## Where & who — adoption / SDK-downloads toggle
 
 **Definition:** Two different signals bucketed into the same 8 world
@@ -156,9 +192,9 @@ same 8 world regions as the adoption/SDK-downloads toggle above, plotted as
 a line per region for one selected package at a time.
 
 **Source:** `sdk-geo-trend.json` (`SdkGeoTrendData.series[]`). Derived from
-`sdk-geo-history.json` (a cumulative rollup, not served to the client
-directly — 56MB+ and growing) via the same country→region crosswalk
-(`regions.py`) used by `geo-regions.json`. `sdk-geo-history.json` was
+the sdk-geo history rollup (monthly files under `data/history/sdk-geo/`,
+not served to the client directly) via the same country→region crosswalk
+(`regions.py`) used by `geo-regions.json`. The rollup was
 backfilled once (2025-01-01 onward) and extended daily thereafter — days
 before the backfill cutover reflect the one-time backfill, not a gap in
 daily collection.

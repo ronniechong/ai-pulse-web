@@ -4,7 +4,7 @@
 // (init/dispose/resize) and option updates; callers just pass an option.
 import { useEffect, useRef } from 'react'
 import * as echarts from 'echarts/core'
-import { BarChart, LineChart, TreemapChart } from 'echarts/charts'
+import { BarChart, LineChart, ScatterChart, TreemapChart } from 'echarts/charts'
 import { GridComponent, TooltipComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
 import type { EChartsOption, ECharts } from 'echarts'
@@ -16,7 +16,8 @@ import { CHART_COL, FONT_MONO } from '@/lib/tokens'
 // ~1MB. TooltipComponent is needed for ProviderShare's treemap tooltip
 // (small tiles hide their label but still need a way to surface their
 // name/value on hover) and for SdkGeoTrend's crosshair tooltip.
-echarts.use([BarChart, LineChart, TreemapChart, GridComponent, TooltipComponent, CanvasRenderer])
+// ScatterChart backs the price/quality-vs-usage panel.
+echarts.use([BarChart, LineChart, ScatterChart, TreemapChart, GridComponent, TooltipComponent, CanvasRenderer])
 echarts.registerTheme('pulse', PULSE_ECHARTS_THEME)
 
 const LOADING_OPTION = {

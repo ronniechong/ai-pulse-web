@@ -9,6 +9,7 @@ import type {
   GeoRegionsData,
   HFTrendingData,
   ManifestData,
+  ModelsData,
   OccupationsData,
   RankingsData,
   RankingsDailyTotalsData,
@@ -29,6 +30,8 @@ interface DashboardData {
   appsLoading: boolean
   hfTrending: HFTrendingData | null
   hfTrendingLoading: boolean
+  models: ModelsData | null
+  modelsLoading: boolean
   sdkGeo: SdkGeoData | null
   sdkGeoLoading: boolean
   sdkGeoTrend: SdkGeoTrendData | null
@@ -76,6 +79,8 @@ const INITIAL_STATE: DashboardData = {
   appsLoading: true,
   hfTrending: null,
   hfTrendingLoading: true,
+  models: null,
+  modelsLoading: true,
   sdkGeo: null,
   sdkGeoLoading: true,
   sdkGeoTrend: null,
@@ -129,6 +134,7 @@ export function DashboardDataProvider({ children }: { children: ReactNode }) {
             rankingsDailyTotalsLoading: true,
             appsLoading: true,
             hfTrendingLoading: true,
+            modelsLoading: true,
             sdkGeoLoading: true,
             sdkGeoTrendLoading: true,
             geoAdoptionLoading: true,
@@ -152,6 +158,9 @@ export function DashboardDataProvider({ children }: { children: ReactNode }) {
         loadSource<AppsData>(`${DATA_BASE}/apps.json`, (apps) => setState((s) => ({ ...s, apps, appsLoading: false })))
         loadSource<HFTrendingData>(`${DATA_BASE}/hf-trending.json`, (hfTrending) =>
           setState((s) => ({ ...s, hfTrending, hfTrendingLoading: false })),
+        )
+        loadSource<ModelsData>(`${DATA_BASE}/models.json`, (models) =>
+          setState((s) => ({ ...s, models, modelsLoading: false })),
         )
         loadSource<SdkGeoData>(`${DATA_BASE}/sdk-geo.json`, (sdkGeo) => setState((s) => ({ ...s, sdkGeo, sdkGeoLoading: false })))
         loadSource<SdkGeoTrendData>(`${DATA_BASE}/sdk-geo-trend.json`, (sdkGeoTrend) =>

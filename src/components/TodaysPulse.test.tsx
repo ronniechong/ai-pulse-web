@@ -33,6 +33,8 @@ function baseState(overrides: Partial<ReturnType<typeof DashboardDataContext.use
     appsLoading: false,
     hfTrending: null,
     hfTrendingLoading: false,
+    models: null,
+    modelsLoading: false,
     sdkGeo: null,
     sdkGeoLoading: false,
     sdkGeoTrend: null,

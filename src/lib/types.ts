@@ -282,3 +282,38 @@ export interface ManifestData {
   schema_version: number
   sources: Record<string, ManifestSource>
 }
+
+export interface ModelBenchmarks {
+  intelligence_index: number | null
+  coding_index: number | null
+  agentic_index: number | null
+}
+
+export interface CatalogModel {
+  id: string
+  /** Equals the rankings `model` permaslug (date-stamped release). */
+  canonical_slug: string | null
+  name: string
+  provider: string
+  created: string
+  context_length: number | null
+  is_open_weight: boolean | null
+  hugging_face_id: string | null
+  knowledge_cutoff: string | null
+  input_modalities: string[]
+  output_modalities: string[]
+  /** USD per 1M tokens; null for router models priced by the routed model. */
+  price_prompt_per_m: number | null
+  price_completion_per_m: number | null
+  free: boolean
+  reasoning: boolean
+  tools: boolean
+  /** Artificial Analysis indices, credited where shown. */
+  benchmarks: ModelBenchmarks | null
+}
+
+export interface ModelsData {
+  generated_at: string
+  source: string
+  models: CatalogModel[]
+}
