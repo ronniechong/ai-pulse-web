@@ -224,6 +224,26 @@ release it's drawn from.
 **Caveats:** Same Claude-specific-usage caveat as the geo-adoption panel —
 this is Anthropic Economic Index data, not a market-wide occupation study.
 
+## Developer adoption (package downloads)
+
+**Definition:** Trailing 7-day mean of daily downloads per package, one
+line per package for a chosen ecosystem (npm or PyPI) and category
+(provider SDKs, frameworks, MCP, runtimes).
+
+**Source:** `package-downloads-history.json` (`rows[]` + `packages[]`
+metadata). npm from api.npmjs.org (from 2025-01-01), PyPI from
+pypistats.org without mirrors (last ~180 days only).
+
+**Grain:** Package × day. Daily.
+
+**Caveats:** Installs, not usage; CI/CD reinstalls inflate both
+ecosystems. npm and PyPI counts aren't comparable (different clients and
+caching), which is why the panel shows one ecosystem at a time. Categories
+cap each view at ≤8 lines so the validated 8-slot palette never repeats.
+Legend order and colour slot follow the latest value. Step changes can
+reflect packaging changes upstream (e.g. a dependency dropping a package)
+rather than adoption.
+
 ## Apps leaderboard + category tabs
 
 **Definition:** Top apps by token volume or request count routed through

@@ -317,3 +317,27 @@ export interface ModelsData {
   source: string
   models: CatalogModel[]
 }
+
+export type PackageEcosystem = 'npm' | 'pypi'
+export type PackageCategory = 'provider-sdk' | 'framework' | 'protocol' | 'runtime'
+
+export interface PackageMeta {
+  ecosystem: PackageEcosystem
+  package: string
+  label: string
+  category: PackageCategory
+}
+
+export interface PackageDownloadRow {
+  date: string
+  ecosystem: PackageEcosystem
+  package: string
+  downloads: number
+  source: 'pipeline' | 'backfill'
+}
+
+export interface PackageDownloadsData {
+  generated_at: string
+  packages: PackageMeta[]
+  rows: PackageDownloadRow[]
+}

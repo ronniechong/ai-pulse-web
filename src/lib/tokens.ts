@@ -93,3 +93,7 @@ export const REGION_COL: Record<string, string> = {
 
 // Number/percent/date formatting lives in lib/useFormatters.ts (FormatJS) —
 // this module only owns visual tokens (colors, fonts).
+
+/** REGION_COL's validated palette in slot order, for any categorical chart
+ * with up to 8 series (slot order is the CVD-safety mechanism; keep it). */
+export const SERIES_PALETTE: string[] = Object.values(REGION_COL)

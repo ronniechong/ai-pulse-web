@@ -6,6 +6,7 @@ const CAVEATS = [
   'OpenRouter is one (large) routing platform, not the whole AI market — rankings carry a selection bias toward API developers, not end consumers.',
   'Open vs closed share classifies each ranked model by the OpenRouter catalog\'s open-weight flag; retired models that have left the catalog are inferred from their model family or provider only when every current model there agrees, and are otherwise shown as unclassified.',
   'Price vs usage plots a blended price (3:1 input:output tokens) on a log axis, so free and variable-price models are counted in the note rather than plotted.',
+  'Developer adoption counts package installs from npm and PyPI (shown as a 7-day average), not usage — CI/CD inflates both, and npm and PyPI counts aren\'t comparable with each other. PyPI history only reaches back ~180 days (the pypistats limit).',
   'Hugging Face downloads measure open-weights pulls, not inference usage.',
   'PyPI SDK-download counts (ClickPy) measure package installs — CI/CD inflation is possible — not actual API usage.',
   'Geographic adoption and SDK-download panels use different upstream country-code standards (ISO alpha-3 vs alpha-2) and are aggregated into the same 8 regions via a hand-authored crosswalk — there is no Oceania/Pacific bucket in that grouping.',
@@ -73,6 +74,10 @@ export function About() {
             <li>
               <span className="text-[var(--pulse-text)]">ClickPy</span> — PyPI SDK downloads by
               country (public ClickHouse dataset).
+            </li>
+            <li>
+              <span className="text-[var(--pulse-text)]">npm &amp; pypistats.org</span> — daily package
+              downloads for SDKs, frameworks, MCP and runtimes (public APIs).
             </li>
             <li>
               <span className="text-[var(--pulse-text)]">Anthropic Economic Index</span> —

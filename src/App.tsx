@@ -26,6 +26,9 @@ const SdkGeoTrendPanel = lazy(() =>
 const ModelMarketScatter = lazy(() =>
   import('@/components/ModelMarketScatter').then((m) => ({ default: m.ModelMarketScatter })),
 )
+const PackageDownloadsPanel = lazy(() =>
+  import('@/components/PackageDownloadsPanel').then((m) => ({ default: m.PackageDownloadsPanel })),
+)
 const OpenShareTrend = lazy(() => import('@/components/OpenShareTrend').then((m) => ({ default: m.OpenShareTrend })))
 
 function App() {
@@ -109,6 +112,11 @@ function App() {
           <section id="ecosystem" className="mx-auto max-w-[1200px] border-b border-[var(--pulse-border)] px-6 py-8">
             <SectionLabel>ECOSYSTEM</SectionLabel>
             <div className="flex flex-wrap gap-5">
+              <SectionErrorBoundary label="Developer adoption">
+                <Suspense fallback={<PanelSkeleton height={240} />}>
+                  <PackageDownloadsPanel />
+                </Suspense>
+              </SectionErrorBoundary>
               <SectionErrorBoundary label="Apps leaderboard">
                 <AppsLeaderboard />
               </SectionErrorBoundary>
