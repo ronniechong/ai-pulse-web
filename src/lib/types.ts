@@ -341,3 +341,25 @@ export interface PackageDownloadsData {
   packages: PackageMeta[]
   rows: PackageDownloadRow[]
 }
+
+export interface UsageProfilePeriod {
+  period: { start: string; end: string }
+  /** Percent of conversations (0-100) by what they produced. */
+  artifacts: Record<string, number>
+  /** Interaction modes plus bucket_automation / bucket_augmentation, 0-100. */
+  collaboration: Record<string, number>
+  /** work / personal / coursework, 0-100. */
+  use_case: Record<string, number>
+  /** Raw Economic Index means and remaining percentages, as published. */
+  other_metrics: Record<string, number>
+}
+
+export interface UsageProfileData {
+  generated_at: string
+  source: string
+  release: string
+  country_code_set: string
+  /** Latest period first, then the previous one (for change). */
+  global: UsageProfilePeriod[]
+  countries: { period: { start: string; end: string }; rows: ({ country_code: string } & Record<string, number | string>)[] }
+}

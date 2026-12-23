@@ -5,6 +5,7 @@ import { TodaysPulse } from '@/components/TodaysPulse'
 import { RankingsTable } from '@/components/RankingsTable'
 import { GeoPanel } from '@/components/GeoPanel'
 import { OccupationsPanel } from '@/components/OccupationsPanel'
+import { UsageProfilePanel } from '@/components/UsageProfilePanel'
 import { AppsLeaderboard } from '@/components/AppsLeaderboard'
 import { HFTrending } from '@/components/HFTrending'
 import { RankVolatility } from '@/components/RankVolatility'
@@ -105,6 +106,9 @@ function App() {
               </SectionErrorBoundary>
               <SectionErrorBoundary label="Occupations panel">
                 <OccupationsPanel />
+              </SectionErrorBoundary>
+              <SectionErrorBoundary label="Usage profile panel">
+                <UsageProfilePanel />
               </SectionErrorBoundary>
             </div>
           </section>

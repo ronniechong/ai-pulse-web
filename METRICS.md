@@ -244,6 +244,26 @@ Legend order and colour slot follow the latest value. Step changes can
 reflect packaging changes upstream (e.g. a dependency dropping a package)
 rather than adoption.
 
+## What Claude is used for (usage profile)
+
+**Definition:** Share of Claude.ai conversations by use case (work /
+personal / coursework), by what the conversation produced (top 8 artifact
+types, excluding "none" and "other"), and by interaction mode (directive,
+task iteration, learning, feedback loop, validation). Each shows its change
+vs the previous month in percentage points, rounded to 0.1pp (a change
+that rounds to zero is shown neutral).
+
+**Source:** `usage-profile.json` (`global[0]` latest, `global[1]`
+previous), from the Anthropic Economic Index `category_name=overall`
+metrics. Quarterly-manual ingest.
+
+**Grain:** Monthly period, global.
+
+**Caveats:** Claude.ai usage only, not AI adoption broadly. Artifact
+shares are of all conversations, so the excluded "none" share means the
+shown rows don't sum to 100%. Per-country splits are in the file but not
+shown yet.
+
 ## Apps leaderboard + category tabs
 
 **Definition:** Top apps by token volume or request count routed through

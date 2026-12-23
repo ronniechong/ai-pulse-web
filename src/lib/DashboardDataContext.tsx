@@ -15,6 +15,7 @@ import type {
   RankingsData,
   RankingsDailyTotalsData,
   RankingsHistoryData,
+  UsageProfileData,
   SdkGeoData,
   SdkGeoTrendData,
 } from './types'
@@ -45,6 +46,8 @@ interface DashboardData {
   occupationsLoading: boolean
   packageDownloads: PackageDownloadsData | null
   packageDownloadsLoading: boolean
+  usageProfile: UsageProfileData | null
+  usageProfileLoading: boolean
   facts: FactsData | null
   factsLoading: boolean
   commentary: CommentaryData | null
@@ -96,6 +99,8 @@ const INITIAL_STATE: DashboardData = {
   occupationsLoading: true,
   packageDownloads: null,
   packageDownloadsLoading: true,
+  usageProfile: null,
+  usageProfileLoading: true,
   facts: null,
   factsLoading: true,
   commentary: null,
@@ -146,6 +151,7 @@ export function DashboardDataProvider({ children }: { children: ReactNode }) {
             geoRegionsLoading: true,
             occupationsLoading: true,
             packageDownloadsLoading: true,
+            usageProfileLoading: true,
             factsLoading: true,
             commentaryLoading: true,
             aiTransparencyLoading: true,
@@ -183,6 +189,9 @@ export function DashboardDataProvider({ children }: { children: ReactNode }) {
         )
         loadSource<PackageDownloadsData>(`${DATA_BASE}/package-downloads-history.json`, (packageDownloads) =>
           setState((s) => ({ ...s, packageDownloads, packageDownloadsLoading: false })),
+        )
+        loadSource<UsageProfileData>(`${DATA_BASE}/usage-profile.json`, (usageProfile) =>
+          setState((s) => ({ ...s, usageProfile, usageProfileLoading: false })),
         )
         loadSource<FactsData>(`${DATA_BASE}/facts.json`, (facts) => setState((s) => ({ ...s, facts, factsLoading: false })))
         loadSource<CommentaryData>(`${DATA_BASE}/commentary.json`, (commentary) =>
