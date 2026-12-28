@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Link } from 'react-router-dom'
 
 const A = ({ href, children }: { href: string; children: ReactNode }) => (
   <a href={href} className="text-[var(--pulse-accent)] underline underline-offset-2">{children}</a>
@@ -48,7 +49,10 @@ export function DataFooter() {
           </details>
         </div>
       </div>
-      <p className="mt-5"><A href="https://github.com/ronniechong/ai-pulse-data">GitHub: ai-pulse-data</A></p>
+      <p className="mt-5 flex flex-wrap gap-x-5 gap-y-1">
+        <Link to="/archive" data-goatcounter-click="footer-commentary-archive" className="text-[var(--pulse-accent)] underline underline-offset-2">Commentary archive</Link>
+        <A href="https://github.com/ronniechong/ai-pulse-data">GitHub: ai-pulse-data</A>
+      </p>
     </footer>
   )
 }
