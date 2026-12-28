@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { DATA_BASE, fetchJson } from '@/lib/api'
 import { useFormatters } from '@/lib/useFormatters'
-import { SectionLabel } from '@/components/SectionLabel'
 import { PanelSkeleton } from '@/components/PanelSkeleton'
 import type { CommentaryArchiveData, CommentaryArchiveEntry } from '@/lib/types'
 
@@ -35,25 +34,21 @@ export function ArchivePage() {
   const pageEntries = entries.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
 
   return (
-    <div className="min-h-screen bg-[var(--pulse-bg)] font-sans text-[var(--pulse-text)]">
-      <div className="mx-auto max-w-[1200px] border-b border-[var(--pulse-border)] px-6 py-8">
+    <div>
+      <div className="mb-6">
         <Link
           to="/"
-          className="mb-3.5 inline-block font-mono text-[11px] font-semibold tracking-[.06em] text-[var(--pulse-accent)] underline"
+          className="mb-2.5 inline-block text-[13px] text-[#838993] hover:text-[var(--pulse-text)]"
         >
-          ← BACK TO DASHBOARD
+          ← Today
         </Link>
-        <div className="mb-1 font-sans text-[23px] font-semibold leading-[1.3] text-[var(--pulse-text)]">
-          Commentary archive
-        </div>
+        <h1 className="mb-1 text-3xl font-semibold">Commentary archive</h1>
         <div className="max-w-[720px] font-sans text-[13px] leading-[1.55] text-[var(--pulse-muted)]">
           Every day's AI Pulse headline since the commentary layer went live, newest first.
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1200px] px-6 py-8">
-        <SectionLabel>ARCHIVE</SectionLabel>
-
+      <div>
         {error && (
           <div className="rounded-lg border border-[var(--pulse-border)] bg-[var(--pulse-panel)] p-4 font-sans text-[13px] text-[var(--pulse-muted)]">
             Couldn't load the archive: {error}

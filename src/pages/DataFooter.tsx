@@ -38,6 +38,14 @@ export function DataFooter() {
             <li>Claude figures describe Claude only, not AI use in general.</li>
             <li>Downloads count installs, including automated ones, not use.</li>
           </ul>
+          <details className="mt-3" id="how-its-written">
+            <summary className="cursor-pointer font-semibold text-[var(--pulse-text)]">How the daily story is written</summary>
+            <p className="mt-1.5">
+              Fixed rules compare each day’s numbers and pick the stories. An AI model (Claude Haiku) puts them into words. Every name
+              and number it writes is checked against the data before publishing. If a check fails it tries once more, then a plain
+              template is used instead.
+            </p>
+          </details>
         </div>
       </div>
       <p className="mt-5"><A href="https://github.com/ronniechong/ai-pulse-data">GitHub: ai-pulse-data</A></p>

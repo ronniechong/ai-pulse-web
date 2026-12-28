@@ -9,8 +9,7 @@ interface State {
   error: Error | null
 }
 
-/** One panel's render bug must not blank the whole dashboard — same
- * philosophy as the fetch layer (loadOptional in DashboardDataContext).
+/** One panel's render bug must not blank the whole page.
  * Wrap each independent section with this. */
 export class SectionErrorBoundary extends Component<Props, State> {
   state: State = { error: null }
@@ -26,7 +25,7 @@ export class SectionErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.error) {
       return (
-        <div className="min-w-[380px] flex-1 rounded-lg border border-[var(--pulse-border)] bg-[var(--pulse-panel)] p-4 font-sans text-[13px] text-[var(--pulse-faint)]">
+        <div className="w-full rounded-lg border border-[var(--pulse-border)] bg-[var(--pulse-panel)] p-4 font-sans text-[13px] text-[var(--pulse-faint)]">
           {this.props.label} failed to render.
         </div>
       )

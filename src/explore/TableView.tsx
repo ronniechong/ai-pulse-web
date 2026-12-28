@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { GREY } from './chart'
+import { GREY } from './colors'
 import { METRICS } from './metrics'
 import { days } from './series'
 import { detailPath, rankKey, type ExploreState } from './state'

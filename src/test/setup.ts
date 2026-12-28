@@ -6,7 +6,7 @@ import '@testing-library/jest-dom/vitest'
 // needs getContext('2d') to return something instead of null, or the import
 // itself throws. The exact rgb() values this stub produces don't matter for
 // tests — nothing here asserts on CHART_COL's resolved colors, only on pure
-// logic (deltaColor, lerpColor) that never depends on toRgb's output.
+// logic that never depends on toRgb's output.
 HTMLCanvasElement.prototype.getContext = ((): unknown => ({
   fillStyle: '',
   fillRect: () => {},

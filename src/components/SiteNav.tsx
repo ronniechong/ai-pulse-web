@@ -3,7 +3,6 @@ import { NavLink } from 'react-router-dom'
 const LINKS = [
   { to: '/', label: 'Today' },
   { to: '/explore', label: 'Explore' },
-  { to: '/archive', label: 'Archive' },
 ]
 
 export function SiteNav() {

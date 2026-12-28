@@ -3,20 +3,6 @@
 // and scripts/ingest_occupations.py in that repo — the repo is the data
 // contract, this file just types it for the client.
 
-export interface RankingModel {
-  rank: number
-  model: string
-  total_tokens: number
-  token_share: number
-}
-
-export interface RankingsData {
-  generated_at: string
-  date: string
-  source: string
-  models: RankingModel[]
-}
-
 export interface AppRow {
   rank: number
   app_id: number
@@ -32,24 +18,6 @@ export interface AppsData {
   apps: AppRow[]
 }
 
-export interface HFModel {
-  rank: number
-  id: string
-  author: string | null
-  downloads: number
-  downloads_all_time: number | null
-  likes: number
-  trending_score: number
-  pipeline_tag: string | null
-  library_name: string | null
-}
-
-export interface HFTrendingData {
-  generated_at: string
-  source: string
-  models: HFModel[]
-}
-
 export interface SdkGeoCountry {
   country_code: string
   downloads: number
@@ -60,50 +28,6 @@ export interface SdkGeoData {
   source: string
   window_days: number
   packages: Record<string, { provider: string; countries: SdkGeoCountry[] }>
-}
-
-export interface GeoAdoptionCountry {
-  country_code: string
-  usage_pct: number
-  usage_per_capita_index: number
-}
-
-export interface GeoAdoptionData {
-  generated_at: string
-  source: string
-  release: string
-  period: { start: string; end: string }
-  countries: GeoAdoptionCountry[]
-}
-
-export interface GeoRegionValue {
-  region: string
-  value: number
-}
-
-export interface GeoRegionsData {
-  generated_at: string
-  source: string
-  regions: {
-    adoption: GeoRegionValue[]
-    downloads: GeoRegionValue[]
-  }
-}
-
-export interface SdkGeoTrendPoint {
-  date: string
-  region: string
-  package: string
-  provider: string
-  downloads: number
-}
-
-export interface SdkGeoTrendData {
-  generated_at: string
-  source: string
-  regions: string[]
-  packages: string[]
-  series: SdkGeoTrendPoint[]
 }
 
 export interface Occupation {
@@ -120,66 +44,6 @@ export interface OccupationsData {
   release: string
   period: { start: string; end: string }
   occupations: Occupation[]
-}
-
-export interface Mover {
-  model: string
-  provider: string
-  rank_today: number
-  token_share_today: number
-  rank_delta_1d: number | null
-  token_share_delta_1d: number | null
-  rank_delta_7d: number | null
-  token_share_delta_7d: number | null
-  rank_delta_30d: number | null
-  token_share_delta_30d: number | null
-}
-
-export interface NewEntrant {
-  model: string
-  provider: string
-  rank: number
-  token_share: number
-}
-
-export interface Dropout {
-  model: string
-  provider: string
-  last_rank: number
-  last_token_share: number
-}
-
-export interface RecordFact {
-  type: 'all_time_token_share' | 'first_time_rank1'
-  model: string
-  provider: string
-  value: number
-}
-
-export interface ProviderShare {
-  provider: string
-  token_share_today: number
-  delta_1d: number | null
-  delta_7d: number | null
-  delta_30d: number | null
-}
-
-export interface Concentration {
-  hhi_today: number | null
-  hhi_delta_30d: number | null
-}
-
-export interface FactsData {
-  date: string
-  generated_at: string
-  rankings: {
-    movers: Mover[]
-    new_entrants: NewEntrant[]
-    dropouts: Dropout[]
-    records: RecordFact[]
-    provider_share: ProviderShare[]
-    concentration: Concentration
-  }
 }
 
 export interface CommentaryData {
@@ -203,30 +67,6 @@ export interface CommentaryArchiveEntry {
 export interface CommentaryArchiveData {
   generated_at: string
   entries: CommentaryArchiveEntry[]
-}
-
-export interface RankingsHistoryRow {
-  date: string
-  model: string
-  rank: number
-  token_share: number
-  source: 'backfill' | 'pipeline'
-}
-
-export interface RankingsHistoryData {
-  generated_at: string
-  rows: RankingsHistoryRow[]
-}
-
-export interface RankingsDailyTotalRow {
-  date: string
-  total_tokens: number
-  source: 'backfill' | 'pipeline'
-}
-
-export interface RankingsDailyTotalsData {
-  generated_at: string
-  rows: RankingsDailyTotalRow[]
 }
 
 export interface LlmReliability {
@@ -283,65 +123,6 @@ export interface ManifestData {
   sources: Record<string, ManifestSource>
 }
 
-export interface ModelBenchmarks {
-  intelligence_index: number | null
-  coding_index: number | null
-  agentic_index: number | null
-}
-
-export interface CatalogModel {
-  id: string
-  /** Equals the rankings `model` permaslug (date-stamped release). */
-  canonical_slug: string | null
-  name: string
-  provider: string
-  created: string
-  context_length: number | null
-  is_open_weight: boolean | null
-  hugging_face_id: string | null
-  knowledge_cutoff: string | null
-  input_modalities: string[]
-  output_modalities: string[]
-  /** USD per 1M tokens; null for router models priced by the routed model. */
-  price_prompt_per_m: number | null
-  price_completion_per_m: number | null
-  free: boolean
-  reasoning: boolean
-  tools: boolean
-  /** Artificial Analysis indices, credited where shown. */
-  benchmarks: ModelBenchmarks | null
-}
-
-export interface ModelsData {
-  generated_at: string
-  source: string
-  models: CatalogModel[]
-}
-
-export type PackageEcosystem = 'npm' | 'pypi'
-export type PackageCategory = 'provider-sdk' | 'framework' | 'protocol' | 'runtime'
-
-export interface PackageMeta {
-  ecosystem: PackageEcosystem
-  package: string
-  label: string
-  category: PackageCategory
-}
-
-export interface PackageDownloadRow {
-  date: string
-  ecosystem: PackageEcosystem
-  package: string
-  downloads: number
-  source: 'pipeline' | 'backfill'
-}
-
-export interface PackageDownloadsData {
-  generated_at: string
-  packages: PackageMeta[]
-  rows: PackageDownloadRow[]
-}
-
 export interface UsageProfilePeriod {
   period: { start: string; end: string }
   /** Percent of conversations (0-100) by what they produced. */
@@ -362,4 +143,21 @@ export interface UsageProfileData {
   /** Latest period first, then the previous one (for change). */
   global: UsageProfilePeriod[]
   countries: { period: { start: string; end: string }; rows: ({ country_code: string } & Record<string, number | string>)[] }
+}
+
+/** One of the day's ranked stories, picked by fixed rules in the pipeline. */
+export interface Story {
+  id: string
+  type: string
+  headline: string
+  text: string
+  context: string | null
+  caveat: string
+  evidence: { metric: string; entities: string[]; from: string; to: string }
+}
+
+export interface FactsData {
+  date: string
+  /** Absent on days published before stories existed. */
+  stories?: Story[]
 }

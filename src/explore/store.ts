@@ -29,6 +29,7 @@ export interface Entity {
 
 interface Stat {
   value: number | null
+  as_of?: string | null
 }
 interface CurrentModel {
   id: string
@@ -37,6 +38,7 @@ interface CurrentModel {
   coding: number | null
 }
 export interface CurrentData {
+  market?: Record<string, Stat>
   providers: { id: string; name: string; metrics: Record<string, Stat> }[]
   models: CurrentModel[]
   countries: { id: string; metrics: Record<string, Stat> }[]
@@ -85,6 +87,14 @@ export interface Store {
   last: number
   entities: Record<EntityType, Entity[]>
   find: (type: EntityType, id: string) => Entity | undefined
+  /** Every provider, including the small ones left out of `entities`. */
+  allProviders: Entity[]
+  /** All tokens on OpenRouter on a day. */
+  totalTokens: (day: number) => number | null
+  /** Usage-weighted list price per 1M tokens, as published. */
+  averagePrice: number | null
+  /** Month of the latest usage poll, e.g. "2026-11". */
+  pollMonth: string | null
   /** Every provider ever ranked, including those Explore leaves out. */
   providerName: (id: string) => string
   /** "Source. Caveat" for a metric. */
@@ -245,6 +255,7 @@ function buildProviders(input: StoreInput, last: number): { all: Entity[]; names
 export function buildStore(input: StoreInput): Store {
   const last = dayIndex(input.providerShare.end)
   const { all: providers, names } = buildProviders(input, last)
+  const total = unpack(input.totals ?? null).get('all')
   const codes = countryNames as unknown as Record<string, [string, string]>
 
   const countries = input.current.countries.map((c): Entity => {
@@ -297,6 +308,10 @@ export function buildStore(input: StoreInput): Store {
   return {
     last,
     entities,
+    allProviders: providers,
+    totalTokens: (d) => valueAt(total, d),
+    averagePrice: input.current.market?.avg_list_price?.value ?? null,
+    pollMonth: input.current.providers.map((p) => p.metrics.poll_personal?.as_of).find(Boolean) ?? null,
     find: (type, id) => byId[type].get(id),
     providerName: (id) => names.get(id) ?? id,
     about: (type, key) => {
@@ -338,16 +353,25 @@ async function load(): Promise<Store> {
 }
 
 let pending: Promise<Store> | null = null
+let loadedVersion: string | null = null
 
-export function useStore(): { store: Store | null; error: boolean; retry: () => void } {
+/** `version` is the published data version, once known. When it changes, a page
+ * left open loads the new day and keeps showing the old one until then. */
+export function useStore(version: string | null): { store: Store | null; error: boolean; retry: () => void } {
   const [store, setStore] = useState<Store | null>(null)
   const [error, setError] = useState(false)
   const [attempt, setAttempt] = useState(0)
   useEffect(() => {
     let cancelled = false
+    if (version && loadedVersion && version !== loadedVersion) pending = null
+    loadedVersion = version ?? loadedVersion
     pending ??= load()
     pending.then(
-      (s) => !cancelled && setStore(s),
+      (s) => {
+        if (cancelled) return
+        setStore(s)
+        setError(false)
+      },
       () => {
         pending = null // let a retry fetch again
         if (!cancelled) setError(true)
@@ -356,7 +380,7 @@ export function useStore(): { store: Store | null; error: boolean; retry: () => 
     return () => {
       cancelled = true
     }
-  }, [attempt])
+  }, [attempt, version])
   const retry = () => {
     setError(false)
     setAttempt((n) => n + 1)
@@ -364,17 +388,17 @@ export function useStore(): { store: Store | null; error: boolean; retry: () => 
   return { store, error, retry }
 }
 
-/** Fetches one extra file for a detail page. Undefined while loading, null if
- * it could not be loaded. */
-export function useFile<T>(name: string | null): T | null | undefined {
+/** Fetches one extra file, by its path under data/latest unless `base` says
+ * otherwise. Undefined while loading, null if it could not be loaded. */
+export function useFile<T>(name: string | null, base = DATA_BASE): T | null | undefined {
   const [state, setState] = useState<{ name: string; data: T | null } | null>(null)
   useEffect(() => {
     if (!name) return
     let cancelled = false
-    void optional<T>(`${DATA_BASE}/${name}.json`).then((data) => !cancelled && setState({ name, data }))
+    void optional<T>(`${base}/${name}.json`).then((data) => !cancelled && setState({ name, data }))
     return () => {
       cancelled = true
     }
-  }, [name])
+  }, [name, base])
   return state && state.name === name ? state.data : undefined
 }

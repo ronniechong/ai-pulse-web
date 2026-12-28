@@ -1,12 +1,13 @@
-import { StrictMode, Suspense, lazy } from 'react'
+import { StrictMode, lazy } from 'react'
 import { createRoot } from 'react-dom/client'
 import { IntlProvider } from 'react-intl'
 import { HashRouter, Route, Routes } from 'react-router-dom'
 import './index.css'
-import App from './App.tsx'
-import { ArchivePage } from './pages/ArchivePage.tsx'
+import { Shell } from './pages/Shell.tsx'
 
-// Kept out of the main bundle: these carry their own charts and data.
+// Each page loads its own code when first opened.
+const TodayPage = lazy(() => import('./pages/TodayPage.tsx'))
+const ArchivePage = lazy(() => import('./pages/ArchivePage.tsx').then((m) => ({ default: m.ArchivePage })))
 const DataPage = lazy(() => import('./pages/DataPage.tsx').then((m) => ({ default: m.DataPage })))
 const ExplorePage = lazy(() => import('./pages/ExplorePage.tsx'))
 const ProviderPage = lazy(() => import('./pages/ProviderPage.tsx'))
@@ -24,19 +25,19 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <IntlProvider locale={locale} defaultLocale="en">
       <HashRouter>
-        <Suspense fallback={null}>
-          <Routes>
-            <Route path="/" element={<App />} />
+        <Routes>
+          <Route element={<Shell />}>
             <Route path="/archive" element={<ArchivePage />} />
             <Route element={<DataPage />}>
+              <Route path="/" element={<TodayPage />} />
               <Route path="/explore" element={<ExplorePage />} />
               <Route path="/provider/:id" element={<ProviderPage />} />
               {/* Model ids contain a slash. */}
               <Route path="/model/*" element={<ModelPage />} />
               <Route path="/country/:id" element={<CountryPage />} />
             </Route>
-          </Routes>
-        </Suspense>
+          </Route>
+        </Routes>
       </HashRouter>
     </IntlProvider>
   </StrictMode>,

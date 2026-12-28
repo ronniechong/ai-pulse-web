@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { calm } from './chart'
+import { calm } from './colors'
 
 export const PANEL = 'rounded-lg border border-[var(--pulse-border)] bg-[var(--pulse-panel)] p-4'
 export const NOTE = 'text-xs leading-relaxed text-[#838993]'

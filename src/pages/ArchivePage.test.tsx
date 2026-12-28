@@ -113,11 +113,11 @@ describe('ArchivePage', () => {
     expect(screen.queryByRole('button', { name: '1' })).not.toBeInTheDocument()
   })
 
-  it('links back to the dashboard', async () => {
+  it('links back to Today', async () => {
     mockFetchOnce({ generated_at: '2026-08-07T00:00:00Z', entries: [] })
     renderPage()
     await screen.findByText('No archived days yet.')
-    const backLink = screen.getByRole('link', { name: /BACK TO DASHBOARD/ })
+    const backLink = screen.getByRole('link', { name: /Today/ })
     expect(backLink).toHaveAttribute('href', '/')
   })
 })
