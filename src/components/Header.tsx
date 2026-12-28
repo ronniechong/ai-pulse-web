@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { SiteNav } from '@/components/SiteNav'
 import { useDashboardData } from '@/lib/DashboardDataContext'
 import { useFormatters } from '@/lib/useFormatters'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -23,16 +24,17 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-10 border-b border-[var(--pulse-border)] bg-[var(--pulse-bg)]">
-      <div className="mx-auto flex max-w-[1200px] items-center justify-between px-6 py-3.5">
+      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-y-1.5 px-6 py-3.5">
         <div className="flex items-baseline gap-2.5">
           <span className="relative inline-flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--pulse-accent)] opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--pulse-accent)]" />
           </span>
           <span className="font-sans text-base font-bold text-[var(--pulse-text)]">AI Pulse</span>
-          <span className="font-sans text-xs text-[var(--pulse-faint)]">Global AI model usage, daily</span>
+          <span className="hidden font-sans text-xs text-[var(--pulse-faint)] md:inline">Global AI model usage, daily</span>
         </div>
-        <div className="flex items-center gap-3.5">
+        <SiteNav />
+        <div className="flex w-full items-center gap-3.5 sm:w-auto">
           <div className="flex items-center gap-1.5">
             <span
               className="h-[7px] w-[7px] rounded-full"

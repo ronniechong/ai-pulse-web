@@ -381,3 +381,28 @@ and `eval_suite` are as-of-right-now figures, not windowed.
 - `eval_suite` runs the same deterministic, mocked fixture suite CI runs
   (no LLM call) — a failure here would mean a real regression reached
   `main` despite CI, not a flaky/networked check.
+
+## Explore and detail pages
+
+**Definition:** `/explore` plots any metric for providers, models, countries,
+regions or apps as a trend, scatter, table or map. `/provider/:id`,
+`/model/:id` and `/country/:id` gather every metric for one of them.
+
+**Source:** the compact files in `data/series/`, `current.json` and
+`metrics.json`. Each metric's source and caveat on the page come from
+`metrics.json`; labels, formats and axis types are in `src/explore/metrics.ts`.
+
+**Grain:** Daily, ending on the latest ranking day. Vercel shares and SDK
+downloads are trailing 7-day averages and need at least four days of data.
+
+**Caveats:**
+- A day outside the top 50 is a gap, not zero. The 7-day change is blank when
+  either day is missing.
+- Price is the list price at 3 input tokens to 1 output token. Price and
+  quality history starts on 2026-12-23 and is drawn as steps.
+- The scatter's date stops at the latest day both axes have data.
+- Indexed trends start from the first day every selected line has data.
+- "Best value line" joins the models no other scored model beats on both price
+  and quality. "Closest alternatives" uses distance in price (log) and quality.
+- Table shading and map colours show rank within the column, not size.
+- App rankings have no published history, so apps have no trend view.
